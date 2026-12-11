@@ -1,0 +1,24 @@
+﻿name: ZeroCentPlus 24-7 Global AutoPoster
+on:
+  schedule:
+    - cron: '0 */4 * * *' # ეშვება 24/7 რეჟიმში, ყოველ 4 საათში ერთხელ შემთხვევითი დაყოვნებით
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests tweepy
+      - env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_IDS: ${{ secrets.TG_CHAT_IDS }}
+          MY_PERSONAL_ID: ${{ secrets.MY_PERSONAL_ID }}
+          DISCORD_WEBHOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python autopost.py
