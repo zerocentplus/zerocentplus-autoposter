@@ -143,7 +143,7 @@ if gmail_user and gmail_pass and report_lines:
     msg["Subject"] = "ZeroCentPlus — New Global Post Published"
     msg["From"] = gmail_user
     msg["To"] = f"{gmail_user}, {PROTON_EMAIL}"
-    with smtplib.SMTP_SSL("gmail.com", 465) as smtp:
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(gmail_user, gmail_pass)
         smtp.send_message(msg)
 
@@ -158,4 +158,5 @@ if brevo_key and report_lines:
         "textContent": summary
     }
     requests.post(b_url, headers={"api-key": brevo_key, "Content-Type": "application/json"}, json=payload)
+
 
