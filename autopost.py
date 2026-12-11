@@ -158,3 +158,4 @@ if brevo_key and report_lines:
         "textContent": summary
     }
     requests.post(b_url, headers={"api-key": brevo_key, "Content-Type": "application/json"}, json=payload)
+
